@@ -1,0 +1,71 @@
+project_name  = "messaging"
+environment   = "lab"
+aws_region    = "us-east-1"
+deployment_mode = "lab"
+
+# Set these to explicit values for fully reproducible plans. Leave null to
+# discover the first two available AZs and the latest Amazon Linux 2023 AMI.
+az_names = null
+ami_id   = null
+
+vpc_cidr            = "10.0.0.0/16"
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+app_subnet_cidrs    = ["10.0.11.0/24", "10.0.12.0/24"]
+db_subnet_cidrs     = ["10.0.21.0/24", "10.0.22.0/24"]
+
+# Learner Lab: keep false. Production HA: true (paid NAT Gateway).
+nat_gateway_enabled = false
+
+instance_type         = "t3.micro"
+root_volume_size      = 20
+root_volume_type      = "gp3"
+instance_profile_name = "LabInstanceProfile"
+key_pair_name         = null
+
+ssh_enabled      = false
+ssh_allowed_cidr = null
+
+asg_min_size          = 2
+asg_desired_capacity  = 2
+asg_max_size          = 4
+cpu_target_value      = 60
+
+app_port         = 8080
+app_health_path  = "/health"
+app_runtime      = "python"
+app_log_level    = "INFO"
+app_log_dir      = "/var/log/messaging"
+
+install_python_deps  = true
+app_python_packages  = []
+app_install_commands = []
+app_start_command    = null
+
+alb_idle_timeout         = 120
+alb_deregistration_delay = 30
+alb_certificate_arn      = null
+redirect_http_to_https   = true
+
+db_engine                = "postgres"
+db_engine_version        = "15"
+db_instance_class        = "db.t3.micro"
+db_name                  = "messaging"
+db_username              = "messaging"
+db_password              = "ChangeMe-Use-A-Strong-Password-123!"
+db_credentials_source    = "ssm"
+db_multi_az              = false
+db_allocated_storage     = 20
+db_max_allocated_storage = 100
+db_storage_type          = "gp2"
+db_backup_retention_period = 7
+db_deletion_protection   = false
+db_skip_final_snapshot   = true
+
+efs_mount_point      = "/mnt/efs"
+efs_performance_mode = "generalPurpose"
+efs_throughput_mode  = "bursting"
+efs_transition_to_ia = null
+
+tags = {
+  Owner = "aws-academy-learner-lab"
+}
